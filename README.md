@@ -11,7 +11,7 @@ Natural Language Processing (NLP) is an interdisciplinary subfield of artificial
 
 Computers natively operate on binary code and numerical data, whereas natural language is inherently high-dimensional, unstructured, context-dependent, ambiguous, and non-deterministic. Bridge technologies in NLP transform unstructured text into structured numerical representations suitable for machine learning algorithms.
 
-```
+```text
 +-----------------------------------------------------------------------------------+
 |                                  NLP Pipeline                                     |
 | Raw Text --> Tokenization --> Normalization --> Vectorization --> Model --> Output|
@@ -52,8 +52,8 @@ Text preprocessing transforms raw, noisy text into clean, normalized token seque
 
 | Technique | Method | Example Output | Pros & Cons |
 |---|---|---|---|
-| **Stemming** | Heuristic truncation of word affixes using crude rules (e.g., Porter Stemmer, Snowball Stemmer). | `"caring"`, `"cares"`, `"carefully"` $\to$ `"care"` / `"car"` | **Pros:** Extremely fast.<br>**Cons:** Produces non-dictionary stems (under-stemming / over-stemming). |
-| **Lemmatization** | Uses morphological analysis and vocabulary dictionaries (e.g., WordNet, spaCy) with Part-of-Speech (POS) tags. | `"better"` $\to$ `"good"`<br>`"running"` (verb) $\to$ `"run"` | **Pros:** Returns valid base dictionary words (lemmas).<br>**Cons:** Computationally slower; requires POS context. |
+| **Stemming** | Heuristic truncation of word affixes using crude rules (e.g., Porter Stemmer, Snowball Stemmer). | `"caring"`, `"cares"`, `"carefully"` $\to$ `"care"` / `"car"` | **Pros:** Extremely fast.<br />**Cons:** Produces non-dictionary stems (under-stemming / over-stemming). |
+| **Lemmatization** | Uses morphological analysis and vocabulary dictionaries (e.g., WordNet, spaCy) with Part-of-Speech (POS) tags. | `"better"` $\to$ `"good"`<br />`"running"` (verb) $\to$ `"run"` | **Pros:** Returns valid base dictionary words (lemmas).<br />**Cons:** Computationally slower; requires POS context. |
 
 ```python
 import re
@@ -90,26 +90,38 @@ BoW constructs a global vocabulary $V$ of unique terms across all documents and 
 - $d_2$: `"My friend also likes mango juice."`
 
 *BoW Frequency Matrix:*
-$$\begin{array}{l|ccccccc}
+
+$$
+\begin{array}{l|ccccccc}
 \text{Document} & \text{apple} & \text{drink} & \text{friend} & \text{juice} & \text{like/likes} & \text{mango} & \text{friend} \\
 \hline
 d_1 & 1 & 1 & 0 & 1 & 1 & 0 & 0 \\
 d_2 & 0 & 0 & 1 & 1 & 1 & 1 & 1 \\
-\end{array}$$
+\end{array}
+$$
 
 *Limitation:* BoW suffers from the **Curse of Dimensionality**, high sparsity, and completely ignores word order and semantic context.
 
 #### B. TF-IDF (Term Frequency - Inverse Document Frequency)
 TF-IDF measures how important a word $t$ is to a specific document $d$ relative to an entire corpus $D$.
 
-$$\text{TF-IDF}(t, d, D) = \text{TF}(t, d) \times \text{IDF}(t, D)$$
+$$
+\text{TF-IDF}(t, d, D) = \text{TF}(t, d) \times \text{IDF}(t, D)
+$$
 
 1. **Term Frequency (TF):** Proportional frequency of term $t$ in document $d$:
-   $$\text{TF}(t, d) = \frac{f_{t,d}}{\sum_{t' \in d} f_{t',d}}$$
+
+$$
+\text{TF}(t, d) = \frac{f_{t,d}}{\sum_{t' \in d} f_{t',d}}
+$$
 
 2. **Inverse Document Frequency (IDF):** Logarithmic measure of term rarity across the corpus:
-   $$\text{IDF}(t, D) = \log\left( \frac{|D|}{|\{d \in D : t \in d\}| + 1} \right)$$
-   *(Smooth IDF formula adds $+1$ to avoid division-by-zero).*
+
+$$
+\text{IDF}(t, D) = \log\left( \frac{|D|}{|\{d \in D : t \in d\}| + 1} \right)
+$$
+
+*(Smooth IDF formula adds $+1$ to avoid division-by-zero).*
 
 *Key Intuition:* Common words across all documents (e.g., `"juice"`) receive an IDF near zero, whereas rare, domain-defining terms receive higher weights.
 
@@ -123,17 +135,28 @@ Machine Learning (ML) algorithms build mathematical models based on sample train
 Linear Regression models the relationship between a dependent continuous target $y$ and one or more independent explanatory features $\mathbf{x} = [x_1, x_2, \dots, x_n]^T$.
 
 **Hypothesis Function:**
-$$h_\theta(\mathbf{x}) = \theta_0 + \theta_1 x_1 + \theta_2 x_2 + \dots + \theta_n x_n = \boldsymbol{\theta}^T \mathbf{x}$$
+
+$$
+h_\theta(\mathbf{x}) = \theta_0 + \theta_1 x_1 + \theta_2 x_2 + \dots + \theta_n x_n = \boldsymbol{\theta}^T \mathbf{x}
+$$
 
 **Cost Function (Mean Squared Error - MSE):**
-$$J(\boldsymbol{\theta}) = \frac{1}{2m} \sum_{i=1}^{m} \left( h_\theta(\mathbf{x}^{(i)}) - y^{(i)} \right)^2$$
+
+$$
+J(\boldsymbol{\theta}) = \frac{1}{2m} \sum_{i=1}^{m} \left( h_\theta(\mathbf{x}^{(i)}) - y^{(i)} \right)^2
+$$
 
 **Optimization via Gradient Descent:**
-$$\theta_j := \theta_j - \alpha \frac{\partial J(\boldsymbol{\theta})}{\partial \theta_j} = \theta_j - \frac{\alpha}{m} \sum_{i=1}^{m} \left( h_\theta(\mathbf{x}^{(i)}) - y^{(i)} \right) x_j^{(i)}$$
+
+$$
+\theta_j := \theta_j - \alpha \frac{\partial J(\boldsymbol{\theta})}{\partial \theta_j} = \theta_j - \frac{\alpha}{m} \sum_{i=1}^{m} \left( h_\theta(\mathbf{x}^{(i)}) - y^{(i)} \right) x_j^{(i)}
+$$
+
 *(where $\alpha$ represents the learning rate).*
 
 ### Model Evaluation & Generalization
-```
+
+```text
  Underfitting (High Bias)       Balanced (Optimal Fit)       Overfitting (High Variance)
   +----------------------+      +----------------------+      +----------------------+
   |  o        o          |      |  o        o          |      |  o-----\  /o         |
@@ -147,7 +170,10 @@ $$\theta_j := \theta_j - \alpha \frac{\partial J(\boldsymbol{\theta})}{\partial 
 - **Underfitting (High Bias):** Model is too simplistic to capture the underlying dataset trends ($E_{\text{train}}$ and $E_{\text{test}}$ are both high).
   - *Remedies:* Increase model capacity, engineer richer features, reduce regularization penalties.
 - **Bias-Variance Tradeoff:**
-  $$\text{Expected Total Error} = \text{Bias}^2 + \text{Variance} + \sigma^2 \quad (\text{Irreducible Noise})$$
+
+$$
+\text{Expected Total Error} = \text{Bias}^2 + \text{Variance} + \sigma^2 \quad (\text{Irreducible Noise})
+$$
 
 ### Model Validation: Cross-Validation
 - **K-Fold Cross-Validation:** Splits dataset $D$ into $K$ equal non-overlapping subsets (folds). The model is trained on $K-1$ folds and validated on the remaining $1$ fold, repeated $K$ times. Overall metrics are averaged.
@@ -159,7 +185,7 @@ $$\theta_j := \theta_j - \alpha \frac{\partial J(\boldsymbol{\theta})}{\partial 
 
 Decision Trees are non-parametric supervised learning models that partition feature space into axis-aligned hyperplanes based on decision rules.
 
-```
+```text
                  [ Feature X1 <= 3.5? ]
                     /              \
                  Yes                No
@@ -175,17 +201,28 @@ Decision Trees are non-parametric supervised learning models that partition feat
 
 #### 1. Gini Impurity
 Measures the probability of incorrectly classifying a randomly chosen element from a node $S$:
-$$\text{Gini}(S) = 1 - \sum_{i=1}^{C} p_i^2$$
+
+$$
+\text{Gini}(S) = 1 - \sum_{i=1}^{C} p_i^2
+$$
+
 *(where $p_i$ is the fraction of items belonging to class $i$ among $C$ total classes. Pure node $\text{Gini} = 0$, maximum impurity for binary split $= 0.5$).*
 
 #### 2. Entropy
 Measures the disorder or uncertainty within node $S$:
-$$H(S) = -\sum_{i=1}^{C} p_i \log_2(p_i)$$
+
+$$
+H(S) = -\sum_{i=1}^{C} p_i \log_2(p_i)
+$$
+
 *(Pure node $H(S) = 0$, maximum uncertainty for binary split $= 1.0$).*
 
 #### 3. Information Gain (IG)
 Calculates the expected reduction in entropy resulting from splitting node $S$ along feature $A$:
-$$\text{IG}(S, A) = H(S) - \sum_{v \in \text{Values}(A)} \frac{|S_v|}{|S|} H(S_v)$$
+
+$$
+\text{IG}(S, A) = H(S) - \sum_{v \in \text{Values}(A)} \frac{|S_v|}{|S|} H(S_v)
+$$
 
 ### Pruning Strategies (Preventing Overfitting)
 1. **Pre-Pruning (Early Stopping):** Stops tree growth prior to full expansion using constraints:
@@ -193,8 +230,12 @@ $$\text{IG}(S, A) = H(S) - \sum_{v \in \text{Values}(A)} \frac{|S_v|}{|S|} H(S_v
    - `min_samples_split`: Minimum number of samples required to split an internal node.
    - `min_samples_leaf`: Minimum number of samples required at a leaf node.
 2. **Post-Pruning (Cost-Complexity Pruning):** Grows an unconstrained tree $T_0$ fully, then minimizes cost-complexity objective:
-   $$R_\alpha(T) = R(T) + \alpha |T|$$
-   *(where $R(T)$ is total leaf node sub-tree error, $|T|$ is the number of terminal leaves, and $\alpha \ge 0$ is the complexity penalty hyperparameter).*
+
+$$
+R_\alpha(T) = R(T) + \alpha |T|
+$$
+
+*(where $R(T)$ is total leaf node sub-tree error, $|T|$ is the number of terminal leaves, and $\alpha \ge 0$ is the complexity penalty hyperparameter).*
 
 ### Ensemble Extensions
 - **Random Forest:** Bagging (Bootstrap Aggregating) ensemble of randomized decision trees with random feature selection per split. Reduces model variance.
@@ -206,7 +247,7 @@ $$\text{IG}(S, A) = H(S) - \sum_{v \in \text{Values}(A)} \frac{|S_v|}{|S|} H(S_v
 
 Deep Learning models use multi-layered Artificial Neural Networks (ANNs) to learn hierarchical features directly from raw data representations.
 
-```
+```text
   Input Layer          Hidden Layer          Output Layer
     (x1)  \           /   (a1)   \
            \===[W1]==>            \===[W2]===>  (y_hat)
@@ -215,26 +256,40 @@ Deep Learning models use multi-layered Artificial Neural Networks (ANNs) to lear
 
 ### The Perceptron Model
 The fundamental single-neuron building block:
-$$\hat{y} = \sigma\left( \sum_{j=1}^{n} w_j x_j + b \right) = \sigma(\mathbf{w}^T \mathbf{x} + b)$$
+
+$$
+\hat{y} = \sigma\left( \sum_{j=1}^{n} w_j x_j + b \right) = \sigma(\mathbf{w}^T \mathbf{x} + b)
+$$
 
 ### Forward Propagation
 For layer $l \in \{1, 2, \dots, L\}$:
-$$\mathbf{z}^{[l]} = \mathbf{W}^{[l]} \mathbf{a}^{[l-1]} + \mathbf{b}^{[l]}$$
-$$\mathbf{a}^{[l]} = g^{[l]}\left( \mathbf{z}^{[l]} \right)$$
+
+$$
+\mathbf{z}^{[l]} = \mathbf{W}^{[l]} \mathbf{a}^{[l-1]} + \mathbf{b}^{[l]}
+$$
+
+$$
+\mathbf{a}^{[l]} = g^{[l]}\left( \mathbf{z}^{[l]} \right)
+$$
+
 *(where $\mathbf{a}^{[0]} = \mathbf{x}$ input feature vector, $\mathbf{W}^{[l]}$ is the weight matrix, $\mathbf{b}^{[l]}$ is the bias vector, and $g^{[l]}$ is the non-linear activation function).*
 
 ### Backpropagation & Chain Rule
 Backpropagation calculates partial derivatives of the global loss function $\mathcal{L}$ with respect to all network parameters via calculus chain rule:
 
-$$\frac{\partial \mathcal{L}}{\partial \mathbf{W}^{[l]}} = \frac{\partial \mathcal{L}}{\partial \mathbf{z}^{[l]}} \cdot \frac{\partial \mathbf{z}^{[l]}}{\partial \mathbf{W}^{[l]}} = \boldsymbol{\delta}^{[l]} (\mathbf{a}^{[l-1]})^T$$
+$$
+\frac{\partial \mathcal{L}}{\partial \mathbf{W}^{[l]}} = \frac{\partial \mathcal{L}}{\partial \mathbf{z}^{[l]}} \cdot \frac{\partial \mathbf{z}^{[l]}}{\partial \mathbf{W}^{[l]}} = \boldsymbol{\delta}^{[l]} (\mathbf{a}^{[l-1]})^T
+$$
 
-$$\boldsymbol{\delta}^{[l]} = \frac{\partial \mathcal{L}}{\partial \mathbf{z}^{[l]}} = \left( (\mathbf{W}^{[l+1]})^T \boldsymbol{\delta}^{[l+1]} \right) \odot g'^{[l]}(\mathbf{z}^{[l]})$$
+$$
+\boldsymbol{\delta}^{[l]} = \frac{\partial \mathcal{L}}{\partial \mathbf{z}^{[l]}} = \left( (\mathbf{W}^{[l+1]})^T \boldsymbol{\delta}^{[l+1]} \right) \odot g'^{[l]}(\mathbf{z}^{[l]})
+$$
 
 ### Activation Functions Summary
 
 | Function | Equation | Output Range | Key Characteristics & Use Cases |
 |---|---|---|---|
-| **Sigmoid** | $\sigma(z) = \frac{1}{1 + e^{-z}}$ | $(0, 1)$ | Used in binary output classification. Prone to **Vanishing Gradient** for large $|z|$. |
+| **Sigmoid** | $\sigma(z) = \frac{1}{1 + e^{-z}}$ | $(0, 1)$ | Used in binary output classification. Prone to **Vanishing Gradient** for large $\vert z \vert$. |
 | **Tanh** | $\tanh(z) = \frac{e^z - e^{-z}}{e^z + e^{-z}}$ | $(-1, 1)$ | Zero-centered output; faster convergence than sigmoid, but still suffers vanishing gradients. |
 | **ReLU** | $f(z) = \max(0, z)$ | $[0, \infty)$ | Default hidden layer activation. Fast computation; avoids vanishing gradient for positive values. Prone to **Dying ReLU** for non-positive inputs. |
 | **Leaky ReLU** | $f(z) = \max(\alpha z, z), \, \alpha = 0.01$ | $(-\infty, \infty)$ | Fixes Dying ReLU by allowing small non-zero gradients for negative inputs. |
@@ -246,8 +301,14 @@ $$\boldsymbol{\delta}^{[l]} = \frac{\partial \mathcal{L}}{\partial \mathbf{z}^{[
 - **Optimizers:**
   - **SGD with Momentum:** Accelerates gradient vectors in relevant directions and dampens oscillations using running average velocity: $v_{t} = \beta v_{t-1} + (1-\beta)\nabla_\theta J(\theta)$.
   - **Adam (Adaptive Moment Estimation):** Combines Momentum (1st moment $m_t$) and RMSprop (2nd moment $v_t$) with bias correction:
-    $$m_t = \beta_1 m_{t-1} + (1-\beta_1) g_t, \quad v_t = \beta_2 v_{t-1} + (1-\beta_2) g_t^2$$
-    $$\theta_{t+1} = \theta_t - \frac{\alpha}{\sqrt{\hat{v}_t} + \epsilon} \hat{m}_t$$
+
+$$
+m_t = \beta_1 m_{t-1} + (1-\beta_1) g_t, \quad v_t = \beta_2 v_{t-1} + (1-\beta_2) g_t^2
+$$
+
+$$
+\theta_{t+1} = \theta_t - \frac{\alpha}{\sqrt{\hat{v}_t} + \epsilon} \hat{m}_t
+$$
 
 ---
 
@@ -263,14 +324,18 @@ Traditional sparse vectors (One-Hot / BoW) treat words as discrete orthogonal sy
 
 ### Vector Similarity Metrics
 **Cosine Similarity:** Measures the cosine of the angle between two embedding vectors $\mathbf{u}, \mathbf{v} \in \mathbb{R}^d$:
-$$\text{Sim}(\mathbf{u}, \mathbf{v}) = \cos(\theta) = \frac{\mathbf{u} \cdot \mathbf{v}}{\|\mathbf{u}\| \|\mathbf{v}\|} = \frac{\sum_{i=1}^{d} u_i v_i}{\sqrt{\sum_{i=1}^{d} u_i^2} \sqrt{\sum_{i=1}^{d} v_i^2}}$$
+
+$$
+\text{Sim}(\mathbf{u}, \mathbf{v}) = \cos(\theta) = \frac{\mathbf{u} \cdot \mathbf{v}}{\|\mathbf{u}\| \|\mathbf{v}\|} = \frac{\sum_{i=1}^{d} u_i v_i}{\sqrt{\sum_{i=1}^{d} u_i^2} \sqrt{\sum_{i=1}^{d} v_i^2}}
+$$
+
 *(Range $[-1, 1]$. Value $1.0$ indicates identical orientation; $0$ indicates orthogonality).*
 
 ### Transformer Architecture & Self-Attention
 
 Transformers (Vaswani et al., 2017) replace sequential recurrent models (RNNs/LSTMs) with parallelizable attention mechanisms.
 
-```
+```text
        Query (Q), Key (K), Value (V)
                    |
      [ MatMul Q x K^T / sqrt(d_k) ]
@@ -281,12 +346,22 @@ Transformers (Vaswani et al., 2017) replace sequential recurrent models (RNNs/LS
 ```
 
 **Scaled Dot-Product Attention:**
-$$\text{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \text{softmax}\left( \frac{\mathbf{Q} \mathbf{K}^T}{\sqrt{d_k}} \right) \mathbf{V}$$
+
+$$
+\text{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \text{softmax}\left( \frac{\mathbf{Q} \mathbf{K}^T}{\sqrt{d_k}} \right) \mathbf{V}
+$$
+
 *(where $\mathbf{Q} = \mathbf{X} \mathbf{W}_Q$, $\mathbf{K} = \mathbf{X} \mathbf{W}_K$, $\mathbf{V} = \mathbf{X} \mathbf{W}_V$ represent Query, Key, and Value matrices, and $\sqrt{d_k}$ prevents scaling gradients from vanishing during softmax).*
 
 **Multi-Head Attention:** Projects queries, keys, and values into $h$ independent subspace representations:
-$$\text{MultiHead}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \text{Concat}(\text{head}_1, \dots, \text{head}_h) \mathbf{W}^O$$
-$$\text{where } \text{head}_i = \text{Attention}(\mathbf{Q}\mathbf{W}_i^Q, \mathbf{K}\mathbf{W}_i^K, \mathbf{V}\mathbf{W}_i^V)$$
+
+$$
+\text{MultiHead}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \text{Concat}(\text{head}_1, \dots, \text{head}_h) \mathbf{W}^O
+$$
+
+$$
+\text{where } \text{head}_i = \text{Attention}(\mathbf{Q}\mathbf{W}_i^Q, \mathbf{K}\mathbf{W}_i^K, \mathbf{V}\mathbf{W}_i^V)
+$$
 
 ### BERT (Bidirectional Encoder Representations from Transformers)
 BERT is an Encoder-only transformer model designed to learn deep bidirectional representations by joint conditioning across all self-attention layers.
@@ -301,7 +376,10 @@ BERT is an Encoder-only transformer model designed to learn deep bidirectional r
 
 ### Large Language Models (LLMs)
 LLMs are deep neural networks (typically billion-parameter scale Decoder-only Transformers such as GPT-4, Llama 3, Claude 3) pre-trained on massive text corpora using self-supervised autoregressive language modeling objectives:
-$$\mathcal{L}_{\text{AR}}(\theta) = -\sum_{i=1}^N \log P(x_i \mid x_1, x_2, \dots, x_{i-1}; \theta)$$
+
+$$
+\mathcal{L}_{\text{AR}}(\theta) = -\sum_{i=1}^N \log P(x_i \mid x_1, x_2, \dots, x_{i-1}; \theta)
+$$
 
 **Generation Inference Decoding Parameters:**
 - **Temperature ($T$):** Scales logit probabilities before Softmax ($\frac{z_i}{T}$). Lower values ($T \to 0$) yield deterministic, focused text; higher values ($T > 0.8$) encourage randomness and creativity.
@@ -320,7 +398,7 @@ Vector Databases store high-dimensional embeddings and execute similarity search
 
 ### Retrieval-Augmented Generation (RAG) System Architecture
 
-```
+```text
 User Query ---> Query Embedding ---> Vector DB (ANN Search) ---> Retrieved Top-K Context
                                                                         |
                                                                         v
@@ -357,7 +435,7 @@ Response <--- LLM Generation <--- Prompt (Query + Context Matrix) <-----+
   - **Salt:** A unique, random string concatenated to each user's password prior to hashing to defeat precomputed Rainbow Table attacks.
   - **Pepper:** A secret key stored outside the database (e.g., in Key Vault/HSM) appended to all hashes.
 
-```
+```text
 Plaintext Password + Unique Salt + Secret Pepper ---> [ Bcrypt / Argon2id ] ---> Stored Hash
 ```
 
@@ -375,7 +453,7 @@ Plaintext Password + Unique Salt + Secret Pepper ---> [ Bcrypt / Argon2id ] --->
 ### Load Balancing Concepts & Algorithms
 Load Balancers (LBs) act as single points of entry distributing client traffic across server fleets to optimize resource utilization and eliminate single points of failure (SPOF).
 
-```
+```text
 Client Traffic ---> Load Balancer (ALB / NLB) ---> [ EC2 Instance 1 ]
                                               ---> [ EC2 Instance 2 ]
                                               ---> [ EC2 Instance 3 ]
@@ -475,15 +553,18 @@ Auto Scaling Groups (ASG) dynamically scale the number of running EC2 instances 
 
 ### IPv4 Address Structure
 An IPv4 address consists of 32 bits, divided into 4 octets (8 bits each) separated by dots (e.g., `192.168.1.1`).
-$$\text{Total IPv4 Addresses} = 2^{32} = 4,294,967,296$$
+
+$$
+\text{Total IPv4 Addresses} = 2^{32} = 4,294,967,296
+$$
 
 ### Classful IP Addressing Architecture
 
 | Class | 1st Octet Range | Default Subnet Mask | Default CIDR | Network / Host Bits | Use Case |
 |---|---|---|---|---|---|
-| **Class A** | $1 - 126$ | `255.0.0.0` | `/8` | 8 Net / 24 Host | Massive enterprise networks ($16.7\text{M}$ hosts/net). |
-| **Class B** | $128 - 191$ | `255.255.0.0` | `/16` | 16 Net / 16 Host | Medium/large networks ($65,534$ hosts/net). |
-| **Class C** | $192 - 223$ | `255.255.255.0` | `/24` | 24 Net / 8 Host | Small local networks ($254$ hosts/net). |
+| **Class A** | $1 - 126$ | `255.0.0.0` | `/8` | 8 Net / 24 Host | Massive enterprise networks (16.7M hosts/net). |
+| **Class B** | $128 - 191$ | `255.255.0.0` | `/16` | 16 Net / 16 Host | Medium/large networks (65,534 hosts/net). |
+| **Class C** | $192 - 223$ | `255.255.255.0` | `/24` | 24 Net / 8 Host | Small local networks (254 hosts/net). |
 | **Class D** | $224 - 239$ | N/A | N/A | Reserved | Multicast traffic streaming. |
 | **Class E** | $240 - 255$ | N/A | N/A | Reserved | Experimental / Research purposes. |
 
@@ -500,14 +581,18 @@ Private IP addresses are non-routable on the public Internet and reserved for in
 Classless Inter-Domain Routing (CIDR) replaces rigid classful limits with flexible prefix lengths (`/N`).
 
 - **Usable Hosts Formula:**
-  $$\text{Usable Hosts} = 2^{(32 - N)} - 2$$
-  *(Subtract 2 for Network ID and Broadcast Address).*
+
+$$
+\text{Usable Hosts} = 2^{(32 - N)} - 2
+$$
+
+*(Subtract 2 for Network ID and Broadcast Address).*
 
 *Worked Subnetting Example: Given `192.168.1.0/26`:*
 - Subnet Prefix $N = 26 \implies$ Host bits $= 32 - 26 = 6$ bits.
 - Total Addresses $= 2^6 = 64$.
 - Usable Hosts $= 64 - 2 = 62$ hosts.
-- Subnet Mask $= \underbrace{11111111.11111111.11111111.11}_{\text{26 bits}}000000_2 = \mathbf{255.255.255.192}$.
+- Subnet Mask $= \mathbf{255.255.255.192}$.
 - Block Size $= 256 - 192 = 64$.
 - **Subnet Ranges:**
   - *Subnet 0:* Network ID `192.168.1.0`, Usable IP `192.168.1.1` – `192.168.1.62`, Broadcast `192.168.1.63`.
@@ -540,7 +625,7 @@ def factorial(n: int) -> int:
 ### Variable Scope & The LEGB Rule
 Python resolves variable namespace bindings using the **LEGB** lookup hierarchy:
 
-```
+```text
 [ L ] Local       --> Variables defined inside current function block.
 [ E ] Enclosing   --> Variables in outer enclosing scope of nested functions.
 [ G ] Global      --> Top-level module variables.
@@ -576,6 +661,7 @@ def compute_squares(n: int) -> list[int]:
 
 ### Lambda Functions & Functional Mapping
 Anonymous inline functions defined with `lambda` syntax:
+
 ```python
 # Lambda syntax: lambda arguments: expression
 multiply = lambda x, y: x * y
@@ -594,7 +680,7 @@ squares = list(map(lambda x: x ** 2, numbers))       # [1, 4, 9, 16, 25, 36]
 ### Modern Agentic AI Architecture
 Agentic workflows transition AI interaction from passive single-turn prompting to autonomous multi-step reasoning, tool execution, state management, and environment interaction loops.
 
-```
+```text
        +-----------------------------------------------------+
        |                  Agentic Loop                       |
        |  User Goal --> Plan --> Call Tool --> Observe Result|
@@ -620,7 +706,7 @@ Agentic workflows transition AI interaction from passive single-turn prompting t
 *(Preserved medical & nursing study topics organized from notebook reference materials).*
 
 ### Pharmacology & Endocrine Diagnostics
-- **Lithium Therapy:** Mood stabilizer used in Bipolar Disorder. Requires strict serum level monitoring ($0.6 - 1.2 \text{ mEq/L}$). Early dermatological adverse effects include **acneiform eruptions** and folliculitis; toxic signs include coarse tremors, ataxia, and polyuria.
+- **Lithium Therapy:** Mood stabilizer used in Bipolar Disorder. Requires strict serum level monitoring ($0.6 - 1.2\text{ mEq/L}$). Early dermatological adverse effects include **acneiform eruptions** and folliculitis; toxic signs include coarse tremors, ataxia, and polyuria.
 - **Hypothyroidism Clinical Profile:** Caused by thyroid hormone deficiency ($T_3/T_4$). Clinical signs include cold intolerance, weight gain despite poor appetite, bradycardia, lethargy, constipation, and non-pitting edema (myxedema).
 
 ### Neonatal Scalp Swellings Comparison
@@ -638,7 +724,7 @@ Agentic workflows transition AI interaction from passive single-turn prompting t
 
 ### Physiology of Wound Healing
 
-```
+```text
 +-------------------+      +-------------------+      +-------------------+
 |  1. Inflammatory  | ---> |  2. Proliferative | ---> |   3. Maturation   |
 |   Phase (Days 0-4)|      |   Phase (Days 4-21)|      |   Phase (Day 21+) |
