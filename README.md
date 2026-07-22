@@ -4,6 +4,25 @@
 
 ---
 
+## 📋 Table of Contents
+
+- [1. NLP Fundamentals](#1-nlp-fundamentals)
+- [2. Text Preprocessing](#2-text-preprocessing)
+- [3. Machine Learning Basics](#3-machine-learning-basics)
+- [4. Decision Trees](#4-decision-trees)
+- [5. Neural Networks & Deep Learning](#5-neural-networks--deep-learning)
+- [6. Word Embeddings, Transformers & BERT](#6-word-embeddings-transformers--bert)
+- [7. LLMs & Vector Databases](#7-llms--vector-databases)
+- [8. Databases & Authentication Basics](#8-databases--authentication-basics)
+- [9. System Design: Load Balancing & Auto Scaling](#9-system-design-load-balancing--auto-scaling)
+- [10. AWS Hands-On: Hosting a Website](#10-aws-hands-on-hosting-a-website)
+- [11. Networking: IP Addressing & Subnetting](#11-networking-ip-addressing--subnetting)
+- [12. Python Fundamentals](#12-python-fundamentals)
+- [13. Claude & AI Developer Tools](#13-claude--ai-developer-tools)
+- [14. Other Notes — Newborn Care & Nursing Basics](#14-other-notes--newborn-care--nursing-basics)
+
+---
+
 ## 1. NLP Fundamentals
 
 **What is NLP?**
